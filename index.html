@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Flipside | Turn finished puzzles like pages (concept store)</title>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;900&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme{--color-ink:#14213d;--color-teal:#006d77;--color-sun:#ffca3a;--color-paper:#f4f8f8;--font-display:'Gabarito',system-ui,sans-serif;--font-sans:'Karla',system-ui,sans-serif}
+h2{@apply font-display font-black text-3xl mb-4}
+section{@apply px-5 py-10 max-w-2xl mx-auto}
+.btn{@apply block w-full rounded-full bg-sun text-ink font-bold text-center py-4 px-5 cursor-pointer active:scale-95 transition}
+.card{@apply bg-white rounded-3xl p-4}
+.pic{@apply w-full aspect-square object-cover rounded-3xl bg-teal}
+.chip{@apply rounded-full border border-ink/20 bg-white px-4 py-2 text-sm cursor-pointer shrink-0}
+.chip[aria-pressed=true]{@apply bg-ink text-white}
+.opt{@apply card flex justify-between items-center w-full text-left border-2 border-transparent cursor-pointer}
+.opt[aria-pressed=true]{@apply border-teal bg-sun/25}
+.step{@apply w-11 h-11 rounded-full bg-paper border border-ink/15 text-xl cursor-pointer}
+input{@apply w-full rounded-xl border border-ink/20 bg-white p-3 text-base}
+dialog::backdrop{background:rgb(20 33 61/.65)}
+</style>
+</head>
+<body class="bg-paper text-ink font-sans pb-28">
+<div class="bg-ink text-white text-center text-sm px-4 pb-2 pt-[calc(.5rem+env(safe-area-inset-top))]">Free shipping on orders over $50</div>
+<header class="sticky top-0 z-20 bg-white flex justify-between items-center px-5 pb-3 pt-[max(.75rem,env(safe-area-inset-top))]">
+<span><b class="font-display font-black text-2xl text-teal">Flipside</b> <small class="text-ink/60">Concept store</small></span>
+<button class="chip" onclick="openCart()">Cart <b id="count">0</b></button>
+</header>
+<main>
+<section class="!pt-5">
+<a href="#reviews" class="text-sm font-bold"><span class="text-teal">★★★★★</span> 4.9 ★ Rated by 2,400+ Customers</a>
+<h1 class="font-display font-black text-4xl leading-none my-3">Finish it. Flip it. Keep it.</h1>
+<img class="pic" src="https://flipside-puzzles.netlify.app/img/hero.jpg" alt="Teal puzzle binder open with a finished jigsaw in a clear sleeve">
+<p class="my-3">A binder that holds finished jigsaws flat in clear sleeves. Turn them like pages and get your table back.</p>
+<div class="text-sm font-bold">Batch 07: only 38 of 200 left<div class="h-2 rounded-full bg-ink/10 mt-1"><div class="h-2 w-[81%] rounded-full bg-sun"></div></div></div>
+</section>
+
+<section id="buy" class="!pt-0">
+<h2>Choose your shelf</h2>
+<div class="grid gap-2" id="tiers">
+<button class="opt" data-q="1"><span><b>1x Binder</b><br><small>For the current favorite</small></span><b>$34</b></button>
+<button class="opt" data-q="2"><span><b>2x</b> <small class="bg-teal text-white rounded-full px-2">Most Popular</small><br><small>Save $10</small></span><b>$58</b></button>
+<button class="opt" data-q="3"><span><b>3x</b> <small class="bg-sun rounded-full px-2">Best Value</small><br><small>Save $24</small></span><b>$78</b></button>
+</div>
+<div class="flex items-center justify-center gap-4 mt-4">Quantity <button class="step" data-s="-1" aria-label="Fewer">−</button><b id="qty"></b><button class="step" data-s="1" aria-label="More">+</button></div>
+</section>
+
+<section class="grid gap-6 sm:grid-cols-2">
+<figure><img class="pic" loading="lazy" src="https://flipside-puzzles.netlify.app/img/use1.jpg" alt="Hands turning a sleeve that holds a finished puzzle"><figcaption class="mt-2"><b>Turn the page.</b> Slide the puzzle in on its board, seal, flip.</figcaption></figure>
+<figure><img class="pic" loading="lazy" src="https://flipside-puzzles.netlify.app/img/use2.jpg" alt="Puzzle binder stored upright on a living room bookshelf"><figcaption class="mt-2"><b>Shelve it.</b> A table's worth of puzzles in the space of a book.</figcaption></figure>
+</section>
+
+<section id="reviews">
+<h2>4.9 out of 5</h2>
+<div id="bars" class="card text-sm mb-3"></div>
+<p class="text-xs text-ink/60 mb-2">Simulated reviews for a concept product.</p>
+<div id="filters" class="flex gap-2 overflow-x-auto pb-3"></div>
+<div id="list" class="grid gap-3"></div>
+</section>
+
+<section class="[&>details]:card [&>details]:mb-2 [&_summary]:font-bold">
+<h2>Questions</h2>
+<details><summary>What size puzzles fit?</summary><p>Up to 1000 pieces at 27 by 20 inches.</p></details>
+<details><summary>Do I need glue?</summary><p>No. Slide the puzzle in on the included board and close the flap.</p></details>
+</section>
+</main>
+<footer class="bg-ink text-white/75 text-sm text-center p-6 pb-8">Flipside is a concept store built for a design portfolio. Ratings, reviews, stock and purchase alerts are simulated. Nothing is sold or charged.</footer>
+
+<div id="toast" role="status" class="fixed left-3 bottom-24 z-30 rounded-full bg-white shadow-lg px-4 py-2 text-sm transition opacity-0 pointer-events-none"></div>
+<div class="fixed bottom-0 inset-x-0 z-20 bg-white border-t border-ink/10 px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))]"><button id="add" class="btn max-w-2xl mx-auto"></button></div>
+
+<dialog id="cart" aria-label="Cart" class="ml-auto mr-0 h-dvh max-h-dvh w-[92%] max-w-md bg-paper text-ink p-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+<div class="flex justify-between items-center"><h2 class="!mb-0">Your cart</h2><button class="step" onclick="cart.close()" aria-label="Close">×</button></div>
+<p id="ship" class="font-bold text-sm mt-3"></p>
+<div class="h-2 rounded-full bg-white my-2"><div id="meter" class="h-2 rounded-full bg-teal transition-all"></div></div>
+<div id="items"></div>
+</dialog>
+
+<dialog id="pay" aria-label="Checkout" class="m-0 w-full max-w-full h-dvh max-h-dvh bg-paper text-ink p-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
+<form id="form" class="max-w-md mx-auto grid gap-3">
+<button type="button" class="text-left underline cursor-pointer" onclick="pay.close();openCart()">Back to cart</button>
+<h2 class="!mb-0">Checkout</h2>
+<p class="text-sm">Concept checkout with sample details. Nothing is sent or charged.</p>
+<div class="grid grid-cols-2 gap-2"><button type="button" class="express rounded-xl bg-black text-white font-bold py-3">Apple Pay</button><button type="button" class="express rounded-xl bg-[#5a31f4] text-white font-bold py-3">Shop Pay</button></div>
+<b>Contact</b><input type="email" required value="alex@example.com" aria-label="Email">
+<b>Shipping address</b><input id="name" required value="Alex Morgan" aria-label="Full name"><input required value="1 Sample Street" aria-label="Address">
+<div class="grid grid-cols-3 gap-2"><input required value="Springfield" aria-label="City"><input required value="IL" aria-label="State"><input required value="00000" aria-label="ZIP"></div>
+<b>Credit card <small class="font-normal">(locked test card)</small></b><input readonly value="4242 4242 4242 4242" aria-label="Test card number">
+<div class="grid grid-cols-2 gap-2"><input readonly value="12 / 30" aria-label="Test expiry"><input readonly value="123" aria-label="Test CVC"></div>
+<div id="summary" class="card"></div>
+<button class="btn">Pay now</button>
+</form>
+</dialog>
+
+<dialog id="done" aria-label="Order confirmed" class="m-auto w-[90%] max-w-sm rounded-3xl p-6 text-center text-ink">
+<div class="text-5xl text-teal">✓</div><h2>Order Confirmed</h2><div id="receipt"></div>
+<p class="text-sm my-3">Concept order. No money was taken and nothing ships.</p>
+<button class="btn" onclick="done.close()">Back to store</button>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id),cart=$('cart'),pay=$('pay'),done=$('done');
+let q=2,n=0,bump=false;
+const price=k=>k*(k>=3?26:k===2?29:34);
+const sub=()=>price(n)+(bump&&n?12:0);
+const fee=()=>sub()>=50?0:5;
+const row=(a,b)=>`<p class="flex justify-between"><span>${a}</span><b>${b}</b></p>`;
+const lines=()=>row(n+' x Flipside Binder','$'+price(n))+(bump?row('Sorting tray','$12'):'')+row('Shipping',fee()?'$5':'Free')+row('Total','$'+(sub()+fee()));
+function pick(){
+  $('qty').textContent=q;
+  $('tiers').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===Math.min(q,3)));
+  $('add').textContent=`Add to Cart · $${price(q)}`;
+}
+function draw(){
+  if(!n)bump=false;
+  $('count').textContent=n;
+  $('meter').style.width=Math.min(100,sub()*2)+'%';
+  $('ship').textContent=sub()>=50?'You have free shipping':`Add $${50-sub()} for free shipping`;
+  $('items').innerHTML=n?`<div class="card my-3"><b>Flipside Binder</b><div class="flex items-center gap-3 mt-2"><button class="step" data-d="-1" aria-label="Remove one">−</button><b>${n}</b><button class="step" data-d="1" aria-label="Add one">+</button><b class="ml-auto">$${price(n)}</b></div></div>
+  <label class="card flex gap-3 items-center mb-3 border-2 border-dashed border-teal"><input id="bump" type="checkbox" class="!w-5 !h-5" ${bump?'checked':''}><span><b>Add a felt sorting tray, $12</b><br><small>Keeps loose pieces corralled.</small></span></label>${lines()}<button class="btn mt-3" id="go">Checkout</button>`:'<p class="py-8 text-center">Your cart is empty.</p>';
+}
+function openCart(){draw();cart.showModal()}
+$('tiers').onclick=e=>{const b=e.target.closest('button');if(b){q=+b.dataset.q;pick()}};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{q=Math.min(9,Math.max(1,q+ +b.dataset.s));pick()});
+$('add').onclick=()=>{n=Math.min(9,n+q);openCart()};
+$('items').onclick=e=>{
+  if(e.target.dataset.d){n=Math.min(9,Math.max(0,n+ +e.target.dataset.d));draw()}
+  if(e.target.id==='go'){cart.close();$('summary').innerHTML=lines();pay.showModal()}
+};
+$('items').onchange=e=>{bump=e.target.checked;draw()};
+function order(){
+  $('receipt').innerHTML=`<p class="mb-2">Order <b>FS-${Math.floor(1e5+Math.random()*9e5)}</b></p>`+lines();
+  n=0;draw();pay.close();done.showModal();
+}
+$('form').onsubmit=e=>{e.preventDefault();order()};
+document.querySelectorAll('.express').forEach(b=>b.onclick=order);
+
+const R=[
+['Gifting','Bought it for my dad',5,'Dec 18, 2026','Janet R.','He showed the whole family his lighthouse puzzle by flipping through it like a photo album.'],
+['Small spaces','My table is back',5,'Dec 9, 2026','Marcus T.','I live in a studio. Three finished puzzles now sit on the shelf next to my cookbooks.'],
+['Family','Survived the toddler',5,'Nov 28, 2026','Priya S.','The sleeve closed firmly and the picture stayed together through a very curious two year old.'],
+['Small spaces','Great, slightly snug',4,'Nov 15, 2026','Dana K.','My widest 1000 piece puzzle only just fit. Measure first. Everything else slid in easily.'],
+['Gifting','Perfect with a new puzzle',5,'Nov 2, 2026','Leo M.','I wrapped it with a puzzle for my sister. The binder got the bigger reaction.']];
+function reviews(t){
+  $('filters').innerHTML=['All','Gifting','Small spaces','Family'].map(f=>`<button class="chip" aria-pressed="${f===t}">${f}</button>`).join('');
+  $('list').innerHTML=R.filter(r=>t==='All'||r[0]===t).map(r=>`<article class="card"><div class="text-teal">${'★'.repeat(r[2])+'☆'.repeat(5-r[2])}</div><b>${r[1]}</b><p>${r[5]}</p><small>${r[4]} · ✓ Verified buyer · ${r[3]} · ${r[0]}</small></article>`).join('');
+}
+$('filters').onclick=e=>{if(e.target.tagName==='BUTTON')reviews(e.target.textContent)};
+$('bars').innerHTML=[[5,91],[4,7],[3,1],[2,1],[1,0]].map(([s,p])=>`<div class="flex items-center gap-2">${s}★<div class="flex-1 h-2 rounded-full bg-ink/10"><div class="h-2 rounded-full bg-sun" style="width:${p}%"></div></div><span class="w-9 text-right">${p}%</span></div>`).join('');
+
+const buys=['Sam in Austin bought 2 binders','Rita in Leeds bought 1 binder','Noah in Denver bought 3 binders'];
+let i=0;
+setInterval(()=>{if(document.querySelector('dialog[open]'))return;const t=$('toast');t.textContent=buys[i++%3];t.style.opacity=1;setTimeout(()=>t.style.opacity=0,3500)},12000);
+pick();reviews('All');
+</script>
+</body>
+</html>

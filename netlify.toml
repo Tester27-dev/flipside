@@ -1,2 +1,20 @@
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/img/*.jpg"
+  to = "/img/:splat.svg"
+  status = 200
+
+[[redirects]]
+  from = "/img/hero.jpg"
+  to = "/img/hero.svg"
+  status = 200
+[[redirects]]
+  from = "/img/use1.jpg"
+  to = "/img/use1.svg"
+  status = 200
+[[redirects]]
+  from = "/img/use2.jpg"
+  to = "/img/use2.svg"
+  status = 200

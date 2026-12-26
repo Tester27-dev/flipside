@@ -2,4 +2,4 @@
 
 Portfolio concept storefront for a jigsaw puzzle binder. Static HTML, Tailwind CSS v4 (browser CDN), vanilla JS. Nothing is sold, sent or stored.
 
-Product images are AI-generated on Netlify and served from https://flipside-puzzles.netlify.app/img/. The image files are not in this repo.
+Product art is illustrated SVG in `img/`. `index.html` requests `https://flipside-puzzles.netlify.app/img/*.jpg`, which `netlify.toml` rewrites to the SVG files, so images appear once this repo is deployed to that Netlify project.
